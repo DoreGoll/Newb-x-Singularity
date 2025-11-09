@@ -1,13 +1,13 @@
-name = "Newb X Legacy"
-version = [0, 16, 0]
-min_supported_mc_version = [1, 21, 111]
+name = "Newb X Singularity"
+version = [0, 2, 0]
+min_supported_mc_version = [1, 21, 90]
 description = '''
 §c%w
-§7- An enchanced vanilla shader for Minecraft!
+§7- An enchanced newb shader for Minecraft!
 %v
 §3https://devendrn.github.io/newb-shader/
 ''' # %w = patch warning, %v = version
-authors = ["devendrn"]
+authors = ["GoreDoll" , "devendrn"]
 url = "https://devendrn.github.io/newb-shader/"
 uuid = "95f774cf-4afa-73e7-a21a-72146307b1d2" # Use https://www.uuidgenerator.net/version4
 materials = ["Sky", "RenderChunk", "Actor", "ActorGlint", "EndSky", "Clouds", "SunMoon", "Weather", "ItemInHandTextured", "ItemInHandColor", "ItemInHandColorGlint", "Stars"]
@@ -29,10 +29,17 @@ credits = '''
 # right-most subpack is enabled by default
 
 [[subpack]]
-define = "ROUNDED_CLOUDS"
+define = "SOFT CLOUDS"
 materials = ["Clouds"]
 description = '''
-Rounded Clouds
+Soft Clouds
+'''
+
+[[subpack]]
+define = "REALISTIC_CLOUDS"
+materials = ["Clouds"]
+description = '''
+"Realistic" Volumetric Clouds
 '''
 
 [[subpack]]
@@ -64,16 +71,23 @@ No fog effect
 '''
 
 [[subpack]]
+define = "NO_ALWAYS_REFLECTION"
+materials = ["RenderChunk"]
+description = '''
+No always reflection effect
+'''
+
+[[subpack]]
 define = "NO_WAVE"
 materials = ["RenderChunk"]
 description = '''
 No wave effects
 '''
 
-#[[subpack]]
-#define = "LITE"
-#materials = ["Sky", "RenderChunk", "Actor", "ActorGlint", "EndSky", "Clouds", "SunMoon", "Weather", "ItemInHandTextured", "ItemInHandColor", "ItemInHandColorGlint", "Stars"]
-#description = '''
+[[subpack]]
+define = "LITE"
+materials = ["Sky", "RenderChunk", "Actor", "ActorGlint", "EndSky", "Clouds", "SunMoon", "Weather", "ItemInHandTextured", "ItemInHandColor", "ItemInHandColorGlint", "Stars"]
+description = '''
 #Many effects disabled. A bit lighter!
 #'''
 

@@ -3,11 +3,19 @@ $input v_color0, v_color1, v_fog, v_refl, v_texcoord0, v_lightmapUV, v_extra
 #include <bgfx_shader.sh>
 #include <newb/main.sh>
 
+uniform vec4 FogAndDistanceControl;
+uniform vec4 FogColor;
+
 SAMPLER2D_AUTOREG(s_MatTexture);
 SAMPLER2D_AUTOREG(s_SeasonsTexture);
 SAMPLER2D_AUTOREG(s_LightMapTexture);
 
 void main() {
+
+vec2 uvl = v_lightmapUV;
+
+nl_environment env = nlDetectEnvironment(0.0, 0.0, 0.0, FogColor.rgb, FogAndDistanceControl.xyz);
+
   #if defined(DEPTH_ONLY_OPAQUE) || defined(DEPTH_ONLY) || defined(INSTANCING)
     gl_FragColor = vec4(1.0,1.0,1.0,1.0);
     return;
@@ -34,6 +42,14 @@ void main() {
   lightTint = mix(lightTint.bbb, lightTint*lightTint, 0.35 + 0.65*v_lightmapUV.y*v_lightmapUV.y*v_lightmapUV.y);
 
   color.rgb *= lightTint;
+  
+  float shadow = smoothstep(0.875,0.860, pow(v_lightmapUV.y,2.0));
+  
+  shadow = mix(shadow,0.0,env.rainFactor);
+  
+  shadow = mix(shadow,0.0,pow(uvl.x * 1.2, 6.0));
+  
+  diffuse.rgb *= 1.0-0.4*shadow;
 
   #if defined(TRANSPARENT) && !(defined(SEASONS) || defined(RENDER_AS_BILLBOARDS))
     if (v_extra.b > 0.9) {
